@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pigeon Budget - Goals</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="pigeon-icon">🐦</span>
+                <span>Pigeon Budget</span>
+                <span class="low-fi-badge">High-Fi Prototype</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="expenses.html">Expenses</a></li>
+                <li><a href="goals.html" class="active">Goals</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="settings.html">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Goals Controls -->
+        <section class="goals-controls">
+            <div class="controls-row">
+                <button class="create-goal-btn" id="createGoalBtn">+ Create Goal</button>
+            </div>
+        </section>
+
+        <!-- Goals Grid -->
+        <section class="goals-grid">
+            <div class="goal-card" data-goal-id="1">
+                <h3>Save $1000 for Tuition</h3>
+                <div class="goal-progress">
+                    <!-- Money Progress -->
+                    <div class="progress-section">
+                        <label>Money Progress</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill money-progress" style="width: 60%"></div>
+                        </div>
+                        <p class="progress-text">$600 / $1000 (60%)</p>
+                    </div>
+                    <!-- Time Progress -->
+                    <div class="progress-section">
+                        <label>Time Progress</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill time-progress" style="width: 45%"></div>
+                        </div>
+                        <p class="progress-text">45 days left | Due: Nov 30</p>
+                    </div>
+                </div>
+                <div class="goal-actions">
+                    <button class="add-money-btn" onclick="pigeonBudget.addMoneyToGoal(1)">Add Money</button>
+                    <button class="edit-goal-btn" onclick="pigeonBudget.editGoal(1)">Edit</button>
+                </div>
+            </div>
+
+            <div class="goal-card" data-goal-id="2">
+                <h3>Emergency Fund $1500</h3>
+                <div class="goal-progress">
+                    <!-- Money Progress -->
+                    <div class="progress-section">
+                        <label>Money Progress</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill money-progress" style="width: 35%"></div>
+                        </div>
+                        <p class="progress-text">$525 / $1500 (35%)</p>
+                    </div>
+                    <!-- Time Progress -->
+                    <div class="progress-section">
+                        <label>Time Progress</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill time-progress" style="width: 75%"></div>
+                        </div>
+                        <p class="progress-text">102 days left | Due: Dec 31</p>
+                    </div>
+                </div>
+                <div class="goal-actions">
+                    <button class="add-money-btn" onclick="pigeonBudget.addMoneyToGoal(2)">Add Money</button>
+                    <button class="edit-goal-btn" onclick="pigeonBudget.editGoal(2)">Edit</button>
+                </div>
+            </div>
+
+            <div class="goal-card urgent" data-goal-id="3">
+                <h3>Holiday Trip $800</h3>
+                <div class="goal-progress">
+                    <!-- Money Progress -->
+                    <div class="progress-section">
+                        <label>Money Progress</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill money-progress" style="width: 80%"></div>
+                        </div>
+                        <p class="progress-text">$640 / $800 (80%)</p>
+                    </div>
+                    <!-- Time Progress - Red for urgent -->
+                    <div class="progress-section">
+                        <label>Time Progress</label>
+                        <div class="progress-bar">
+                            <div class="progress-fill time-progress urgent-time" style="width: 85%"></div>
+                        </div>
+                        <p class="progress-text urgent-text">26 days left | Due: Oct 15 🔥</p>
+                    </div>
+                </div>
+                <div class="goal-actions">
+                    <button class="add-money-btn" onclick="pigeonBudget.addMoneyToGoal(3)">Add Money</button>
+                    <button class="edit-goal-btn" onclick="pigeonBudget.editGoal(3)">Edit</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drag and Drop Money Allocation -->
+        <section class="allocation-section">
+            <h3>💰 Drag Money to Goals</h3>
+            <div class="money-pool">
+                <div class="money-item" draggable="true" data-amount="50">$50</div>
+                <div class="money-item" draggable="true" data-amount="100">$100</div>
+                <div class="money-item" draggable="true" data-amount="200">$200</div>
+                <div class="available-balance">Available: $350</div>
+            </div>
+            <p class="instruction">💡 Drag money bills to goal cards to allocate funds</p>
+        </section>
+
+        <!-- Timeline Section -->
+        <section class="timeline-section">
+            <h3>Milestones / History</h3>
+            <p>Timeline of contributions and completed goals</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">Sep 10</div>
+                    <div class="timeline-content">
+                        <p>Added $200 to Tuition Goal</p>
+                        <span class="timeline-category">Savings</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Sep 5</div>
+                    <div class="timeline-content">
+                        <p>Completed Summer Job Goal - $1500</p>
+                        <span class="timeline-category completed">Completed</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Aug 28</div>
+                    <div class="timeline-content">
+                        <p>Created Emergency Fund Goal</p>
+                        <span class="timeline-category">New Goal</span>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">Aug 15</div>
+                    <div class="timeline-content">
+                        <p>Added $150 to Holiday Goal</p>
+                        <span class="timeline-category">Savings</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pigeon Bubble (Floating Action Button) -->
+        <div class="pigeon-bubble" id="pigeonBubble">
+            <span class="bubble-icon">🐦</span>
+            <span class="bubble-text">Quick Add</span>
+        </div>
+    </main>
+
+    <!-- Create Goal Modal -->
+    <div id="createGoalModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Create New Goal</h2>
+            <form id="createGoalForm">
+                <div class="form-row">
+                    <input type="text" id="goalName" placeholder="Goal Name" required>
+                    <input type="number" id="goalTarget" placeholder="Target Amount ($)" required>
+                </div>
+                <div class="form-row">
+                    <input type="date" id="goalDeadline" required>
+                    <select id="goalCategory" required>
+                        <option value="">Goal Category</option>
+                        <option value="education">Education</option>
+                        <option value="emergency">Emergency Fund</option>
+                        <option value="travel">Travel</option>
+                        <option value="technology">Technology</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <textarea id="goalDescription" placeholder="Goal description (optional)"></textarea>
+                <div class="form-row">
+                    <label for="autoContribute">
+                        <input type="checkbox" id="autoContribute">
+                        Enable automatic monthly contribution
+                    </label>
+                    <input type="number" id="monthlyContribution" placeholder="Monthly amount ($)">
+                </div>
+                <button type="submit">Create Goal</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

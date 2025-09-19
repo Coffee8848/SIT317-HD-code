@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+                    <div class="privacy-item" style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md);">
+                        <strong>Payment Methods</strong><br>
+                        <small>Connected accounts use read-only access through certified financial aggregators.</small>
+                        <button onclick="manageConnections()" style="margin-top: 0.5rem; padding: 0.5rem 1rem; background: var(--primary-green); color: white; border: none; border-radius: var(--radius-sm); cursor: pointer;">Manage Connections</button>
+                    </div>title>Pigeon Budget - Settings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <span class="pigeon-icon">🐦</span>
+                <span>Pigeon Budget</span>
+                <span class="low-fi-badge">High-Fi Prototype</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="expenses.html">Expenses</a></li>
+                <li><a href="goals.html">Goals</a></li>
+                <li><a href="reports.html">Reports</a></li>
+                <li><a href="settings.html" class="active">Settings</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content fade-in">
+        <!-- Settings Header -->
+        <section class="kpi-section">
+            <div class="kpi-card">
+                <h3>Account Status</h3>
+                <p class="kpi-value gradient-text">Premium</p>
+                <span class="kpi-label">Active subscription</span>
+            </div>
+            <div class="kpi-card">
+                <h3>Data Usage</h3>
+                <p class="kpi-value gradient-text">2.4MB</p>
+                <span class="kpi-label">Local storage</span>
+            </div>
+            <div class="kpi-card">
+                <h3>Last Backup</h3>
+                <p class="kpi-value gradient-text">Today</p>
+                <span class="kpi-label">Auto-sync enabled</span>
+            </div>
+        </section>
+
+        <!-- Budget Settings -->
+        <section class="upcoming-bills">
+            <h3>Budget Configuration</h3>
+            <div class="form-container" style="background: var(--bg-secondary); padding: 2rem; border-radius: var(--radius-lg); margin-top: 1rem;">
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Monthly Budget</label>
+                        <input type="number" value="1000" style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem;">
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Currency</label>
+                        <select style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem;">
+                            <option>USD ($)</option>
+                            <option>AUD ($)</option>
+                            <option>EUR (€)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Budget Cycle</label>
+                        <select style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem;">
+                            <option>Monthly</option>
+                            <option>Weekly</option>
+                            <option>Daily</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label style="display: block; margin-bottom: 0.5rem; font-weight: 500;">Start Date</label>
+                        <select style="width: 100%; padding: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 1rem;">
+                            <option>1st of month</option>
+                            <option>15th of month</option>
+                            <option>Custom date</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Notifications -->
+        <section class="bottom-section">
+            <div class="recent-transactions">
+                <h3>Notifications & Alerts</h3>
+                <div class="notification-settings">
+                    <div class="notification-item" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--border-color);">
+                        <div>
+                            <strong>Low Balance Alerts</strong><br>
+                            <small>Notify when remaining budget is less than 20%</small>
+                        </div>
+                        <label class="toggle-switch" style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                            <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                            <span class="slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--primary-green); border-radius: 24px; transition: 0.4s;"></span>
+                        </label>
+                    </div>
+                    <div class="notification-item" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--border-color);">
+                        <div>
+                            <strong>Evening Reviews</strong><br>
+                            <small>Daily reminder at 9 PM to review spending</small>
+                        </div>
+                        <label class="toggle-switch" style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                            <input type="checkbox" checked style="opacity: 0; width: 0; height: 0;">
+                            <span class="slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: var(--primary-green); border-radius: 24px; transition: 0.4s;"></span>
+                        </label>
+                    </div>
+                    <div class="notification-item" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; border-bottom: 1px solid var(--border-color);">
+                        <div>
+                            <strong>Goal Progress</strong><br>
+                            <small>Weekly updates on savings goal progress</small>
+                        </div>
+                        <label class="toggle-switch" style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                            <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                            <span class="slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 24px; transition: 0.4s;"></span>
+                        </label>
+                    </div>
+                    <div class="notification-item" style="display: flex; justify-content: space-between; align-items: center; padding: 1rem 0;">
+                        <div>
+                            <strong>Late Night Spending Guard</strong><br>
+                            <small>Ask for confirmation for purchases after 10 PM</small>
+                        </div>
+                        <label class="toggle-switch" style="position: relative; display: inline-block; width: 50px; height: 24px;">
+                            <input type="checkbox" style="opacity: 0; width: 0; height: 0;">
+                            <span class="slider" style="position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #ccc; border-radius: 24px; transition: 0.4s;"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="goals-progress">
+                <h3>Connected Payment Methods</h3>
+                <div class="payment-methods-grid" style="display: grid; gap: 1rem;">
+                    <div class="payment-method-item" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); border: 2px solid var(--border-color);">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span style="font-size: 1.5rem;">💳</span>
+                            <div>
+                                <strong>Credit Card</strong><br>
+                                <small style="color: var(--text-secondary);">**** **** **** 1234</small>
+                            </div>
+                        </div>
+                        <span style="padding: 0.25rem 0.75rem; background: #27AE60; color: white; border-radius: var(--radius-sm); font-size: 0.875rem;">Connected</span>
+                    </div>
+                    <div class="payment-method-item" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); border: 2px solid var(--border-color);">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span style="font-size: 1.5rem;">📱</span>
+                            <div>
+                                <strong>Apple Pay</strong><br>
+                                <small style="color: var(--text-secondary);">Touch ID enabled</small>
+                            </div>
+                        </div>
+                        <span style="padding: 0.25rem 0.75rem; background: #27AE60; color: white; border-radius: var(--radius-sm); font-size: 0.875rem;">Connected</span>
+                    </div>
+                    <div class="payment-method-item" style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); border: 2px dashed var(--border-color);">
+                        <div style="display: flex; align-items: center; gap: 1rem;">
+                            <span style="font-size: 1.5rem;">🟦</span>
+                            <div>
+                                <strong>PayPal</strong><br>
+                                <small style="color: var(--text-secondary);">Not connected</small>
+                            </div>
+                        </div>
+                        <button onclick="connectPayPal()" style="padding: 0.25rem 0.75rem; background: var(--primary-green); color: white; border: none; border-radius: var(--radius-sm); cursor: pointer;">Connect</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy Section -->
+        <section class="bottom-section" style="margin-top: 2rem;">
+            <div class="recent-transactions">
+                <h3>Privacy & Security</h3>
+                <div class="privacy-settings">
+                    <div class="privacy-item" style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <strong>� Data Storage</strong><br>
+                        <small>Your data is stored locally on your device. Cloud backup is optional and encrypted.</small>
+                        <button onclick="toggleCloudBackup()" style="margin-top: 0.5rem; padding: 0.5rem 1rem; background: var(--primary-green); color: white; border: none; border-radius: var(--radius-sm); cursor: pointer;">Manage Backup</button>
+                    </div>
+                    <div class="privacy-item" style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md); margin-bottom: 1rem;">
+                        <strong>📊 Analytics</strong><br>
+                        <small>Anonymous usage data helps improve the app. No personal information is shared.</small>
+                        <button onclick="toggleAnalytics()" style="margin-top: 0.5rem; padding: 0.5rem 1rem; background: var(--primary-green); color: white; border: none; border-radius: var(--radius-sm); cursor: pointer;">Privacy Settings</button>
+                    </div>
+                    <div class="privacy-item" style="padding: 1rem; background: var(--bg-secondary); border-radius: var(--radius-md);">
+                        <strong>� Payment Methods</strong><br>
+                        <small>Connected accounts use read-only access through certified financial aggregators.</small>
+                        <button onclick="manageConnections()" style="margin-top: 0.5rem; padding: 0.5rem 1rem; background: var(--primary-green); color: white; border: none; border-radius: var(--radius-sm); cursor: pointer;">Manage Connections</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Account Actions -->
+        <section class="upcoming-bills">
+            <h3>Account Management</h3>
+            <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+                <button onclick="exportData()" style="padding: 0.75rem 1.5rem; background: var(--primary-green); color: white; border: none; border-radius: var(--radius-md); cursor: pointer;">📄 Export Data</button>
+                <button onclick="createBackup()" style="padding: 0.75rem 1.5rem; background: var(--primary-green); color: white; border: none; border-radius: var(--radius-md); cursor: pointer;">💾 Create Backup</button>
+                <button onclick="resetSettings()" style="padding: 0.75rem 1.5rem; background: var(--orange); color: white; border: none; border-radius: var(--radius-md); cursor: pointer;">🔄 Reset Settings</button>
+                <button onclick="deleteAccount()" style="padding: 0.75rem 1.5rem; background: var(--red); color: white; border: none; border-radius: var(--radius-md); cursor: pointer;">🗑️ Delete Account</button>
+            </div>
+        </section>
+
+        <!-- App Information -->
+        <section class="bottom-section" style="margin-top: 2rem;">
+            <div class="recent-transactions">
+                <h3>App Information</h3>
+                <div style="color: var(--text-secondary); line-height: 1.6;">
+                    <p><strong>Version:</strong> 1.0.0 (High-Fidelity Prototype)</p>
+                    <p><strong>Last Updated:</strong> September 2024</p>
+                    <p><strong>Developer:</strong> Team Piegieon</p>
+                    <p><strong>Course:</strong> SIT317/SIT726 - Task 8.2HD</p>
+                    <p><strong>Framework:</strong> HTML5, CSS3, JavaScript ES6+</p>
+                </div>
+            </div>
+            <div class="goals-progress">
+                <h3>Support & Feedback</h3>
+                <div style="display: flex; flex-direction: column; gap: 0.75rem;">
+                    <button onclick="openHelp()" style="padding: 0.75rem; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); cursor: pointer; text-align: left;">📚 Help & Documentation</button>
+                    <button onclick="sendFeedback()" style="padding: 0.75rem; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); cursor: pointer; text-align: left;">💬 Send Feedback</button>
+                    <button onclick="reportBug()" style="padding: 0.75rem; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); cursor: pointer; text-align: left;">🐛 Report Bug</button>
+                    <button onclick="contactSupport()" style="padding: 0.75rem; background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--border-color); border-radius: var(--radius-md); cursor: pointer; text-align: left;">📧 Contact Support</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pigeon Bubble -->
+        <div class="pigeon-bubble" id="pigeonBubble">
+            <span class="bubble-icon">🐦</span>
+            <span class="bubble-text">Quick Add</span>
+        </div>
+    </main>
+
+    <!-- Quick Add Modal -->
+    <div id="quickAddModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Quick Add Expense</h2>
+            <form id="quickAddForm">
+                <div class="form-row">
+                    <input type="number" id="amount" placeholder="Amount ($)" step="0.01" required>
+                    <select id="category" required>
+                        <option value="">Select Category</option>
+                        <option value="Food">Food</option>
+                        <option value="Transport">Transport</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Education">Education</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+                <textarea id="note" placeholder="Note (optional)" rows="3"></textarea>
+                <button type="submit">Add Expense</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        function toggleCloudBackup() {
+            alert('Cloud backup settings... (Demo functionality)');
+        }
+
+        function toggleAnalytics() {
+            alert('Privacy and analytics settings... (Demo functionality)');
+        }
+
+        function manageConnections() {
+            alert('Payment method connections... (Demo functionality)');
+        }
+
+        function exportData() {
+            alert('Exporting all data... (Demo functionality)');
+        }
+
+        function createBackup() {
+            alert('Creating data backup... (Demo functionality)');
+        }
+
+        function resetSettings() {
+            if (confirm('Are you sure you want to reset all settings to default?')) {
+                alert('Settings reset successfully! (Demo functionality)');
+            }
+        }
+
+        function deleteAccount() {
+            if (confirm('Are you sure you want to delete your account? This action cannot be undone.')) {
+                alert('Account deletion cancelled (Demo functionality)');
+            }
+        }
+
+        function openHelp() {
+            alert('Opening help documentation... (Demo functionality)');
+        }
+
+        function sendFeedback() {
+            alert('Opening feedback form... (Demo functionality)');
+        }
+
+        function reportBug() {
+            alert('Opening bug report form... (Demo functionality)');
+        }
+
+        function contactSupport() {
+            alert('Opening support contact... (Demo functionality)');
+        }
+
+        function connectPayPal() {
+            alert('Connecting to PayPal... (Demo functionality)');
+        }
+
+        // Toggle switch functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const toggles = document.querySelectorAll('.toggle-switch input[type="checkbox"]');
+            toggles.forEach(toggle => {
+                toggle.addEventListener('change', function() {
+                    const slider = this.nextElementSibling;
+                    if (this.checked) {
+                        slider.style.backgroundColor = 'var(--primary-green)';
+                    } else {
+                        slider.style.backgroundColor = '#ccc';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
